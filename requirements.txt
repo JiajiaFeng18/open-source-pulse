@@ -1,0 +1,9 @@
+duckdb>=1.1
+pandas
+matplotlib
+requests
+pyspark==3.5.3
+pymongo>=4.7
+streamlit
+altair
+anthropic

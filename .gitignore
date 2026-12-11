@@ -1,0 +1,17 @@
+# secrets
+.env
+*.key
+keys/
+# data (re-created by the pipeline; sources in README)
+data/
+*.json.gz
+*.parquet
+*.duckdb
+# python
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# old prototype output
+output/*.png
+output/summary.json

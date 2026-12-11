@@ -1,0 +1,586 @@
+{
+  "flatten_seconds_per_day": {
+    "2025-08-18": null,
+    "2025-08-19": null,
+    "2025-08-20": null,
+    "2025-08-21": null,
+    "2025-08-22": null,
+    "2025-08-23": null,
+    "2025-08-24": null,
+    "2025-08-25": null,
+    "2025-08-26": null,
+    "2025-08-27": null,
+    "2025-08-28": null,
+    "2025-08-29": null,
+    "2025-08-30": null,
+    "2025-08-31": null
+  },
+  "raw_files": 336,
+  "raw_gb_compressed": 27.8,
+  "parquet_gb": 1.75,
+  "fields_kept": 14,
+  "clean_events": 51919760,
+  "duplicate_ids_across_days": 0,
+  "days": [
+    "2025-08-18",
+    "2025-08-19",
+    "2025-08-20",
+    "2025-08-21",
+    "2025-08-22",
+    "2025-08-23",
+    "2025-08-24",
+    "2025-08-25",
+    "2025-08-26",
+    "2025-08-27",
+    "2025-08-28",
+    "2025-08-29",
+    "2025-08-30",
+    "2025-08-31"
+  ],
+  "full_weeks": [
+    "2025-08-18",
+    "2025-08-25"
+  ],
+  "row_counts": {
+    "fact_events": 51919760,
+    "fact_issues": 845203,
+    "dim_repo": 6041545,
+    "dim_actor": 3696006,
+    "dim_date": 14,
+    "fact_repo_daily": 11834820,
+    "mart_repo_weekly": 7107173,
+    "mart_repo_scores": 6041545
+  },
+  "scored_repos": 105955,
+  "null_counts_key_fields": [
+    0,
+    0,
+    0
+  ],
+  "checks": {
+    "events_fact_vs_daily": [
+      51919760,
+      51919760
+    ],
+    "stars_fact_vs_daily": [
+      1701580,
+      1701580
+    ],
+    "stars_daily_vs_weekly_full_weeks": [
+      1701580,
+      1701580
+    ]
+  },
+  "checks_pass": true,
+  "actors": 3696006,
+  "bot_actors": 9205,
+  "automation_actors": 513,
+  "non_human_event_share": 0.3986,
+  "automation_examples": [
+    "rbotkali",
+    "farhan7reza7",
+    "direwolf-github",
+    "SoliSpirit",
+    "faruqkhanfs"
+  ],
+  "renamed_repos": 59190,
+  "repos_with_language": 642055,
+  "repos_known_fork": 111842,
+  "event_type_mix": [
+    {
+      "type": "PushEvent",
+      "events": 32976365,
+      "pct": 63.51
+    },
+    {
+      "type": "CreateEvent",
+      "events": 6057225,
+      "pct": 11.67
+    },
+    {
+      "type": "PullRequestEvent",
+      "events": 3834914,
+      "pct": 7.39
+    },
+    {
+      "type": "IssueCommentEvent",
+      "events": 1992746,
+      "pct": 3.84
+    },
+    {
+      "type": "WatchEvent",
+      "events": 1711056,
+      "pct": 3.3
+    },
+    {
+      "type": "DeleteEvent",
+      "events": 1222077,
+      "pct": 2.35
+    },
+    {
+      "type": "IssuesEvent",
+      "events": 1144439,
+      "pct": 2.2
+    },
+    {
+      "type": "PullRequestReviewEvent",
+      "events": 1048533,
+      "pct": 2.02
+    },
+    {
+      "type": "PullRequestReviewCommentEvent",
+      "events": 831365,
+      "pct": 1.6
+    },
+    {
+      "type": "ForkEvent",
+      "events": 415882,
+      "pct": 0.8
+    },
+    {
+      "type": "ReleaseEvent",
+      "events": 282946,
+      "pct": 0.54
+    },
+    {
+      "type": "PublicEvent",
+      "events": 170352,
+      "pct": 0.33
+    },
+    {
+      "type": "MemberEvent",
+      "events": 135575,
+      "pct": 0.26
+    },
+    {
+      "type": "GollumEvent",
+      "events": 49506,
+      "pct": 0.1
+    },
+    {
+      "type": "CommitCommentEvent",
+      "events": 46779,
+      "pct": 0.09
+    }
+  ],
+  "events_per_day": {
+    "2025-08-18": 3779830,
+    "2025-08-19": 3786286,
+    "2025-08-20": 3788999,
+    "2025-08-21": 3805020,
+    "2025-08-22": 3766494,
+    "2025-08-23": 3566650,
+    "2025-08-24": 3673511,
+    "2025-08-25": 3751769,
+    "2025-08-26": 3743984,
+    "2025-08-27": 3740260,
+    "2025-08-28": 3733827,
+    "2025-08-29": 3750290,
+    "2025-08-30": 3508599,
+    "2025-08-31": 3524241
+  },
+  "events_per_repo": {
+    "p50": 2.0,
+    "p90": 12.0,
+    "p99": 80.0,
+    "max": 591116.0
+  },
+  "issues": {
+    "opened": 845203,
+    "answered": 46113,
+    "median_hours_answered": 7.716666666666667,
+    "share_answered_48h": 0.044
+  },
+  "issues_human_opened_starred_repos": {
+    "opened": 69037,
+    "answered_share": 0.317,
+    "share_answered_48h": 0.265,
+    "median_hours_answered": 6.733333333333333
+  },
+  "issues_opened_by_repo_owner_share": 0.601,
+  "issues_opened_by_non_human_share": 0.429,
+  "top_languages": [
+    {
+      "language": "JavaScript",
+      "repos": 150331
+    },
+    {
+      "language": "TypeScript",
+      "repos": 108944
+    },
+    {
+      "language": "Python",
+      "repos": 81050
+    },
+    {
+      "language": "Java",
+      "repos": 38379
+    },
+    {
+      "language": "HTML",
+      "repos": 36534
+    },
+    {
+      "language": "Go",
+      "repos": 31264
+    },
+    {
+      "language": "C#",
+      "repos": 20622
+    },
+    {
+      "language": "Rust",
+      "repos": 16675
+    },
+    {
+      "language": "C++",
+      "repos": 15141
+    },
+    {
+      "language": "PHP",
+      "repos": 14117
+    }
+  ],
+  "universe_repos": 41171,
+  "overlap_top50": 1,
+  "top50_starred_zero_contributors": 0,
+  "rank_corr_stars_contributors": 0.267,
+  "top_by_stars": [
+    {
+      "repo": "DigitalPlatDev/FreeDomain",
+      "language": "HTML",
+      "stars": 7539,
+      "contributors": 2,
+      "prs_merged": 0
+    },
+    {
+      "repo": "moeru-ai/airi",
+      "language": "Vue",
+      "stars": 5633,
+      "contributors": 30,
+      "prs_merged": 29
+    },
+    {
+      "repo": "asgeirtj/system_prompts_leaks",
+      "language": "JavaScript",
+      "stars": 4992,
+      "contributors": 7,
+      "prs_merged": 0
+    },
+    {
+      "repo": "langflow-ai/langflow",
+      "language": "Python",
+      "stars": 4439,
+      "contributors": 31,
+      "prs_merged": 52
+    },
+    {
+      "repo": "microsoft/VibeVoice",
+      "language": "Python",
+      "stars": 3554,
+      "contributors": 16,
+      "prs_merged": 4
+    },
+    {
+      "repo": "simstudioai/sim",
+      "language": "TypeScript",
+      "stars": 3479,
+      "contributors": 13,
+      "prs_merged": 88
+    },
+    {
+      "repo": "Shubhamsaboo/awesome-llm-apps",
+      "language": "Python",
+      "stars": 3291,
+      "contributors": 6,
+      "prs_merged": 2
+    },
+    {
+      "repo": "plait-board/drawnix",
+      "language": "TypeScript",
+      "stars": 3268,
+      "contributors": 6,
+      "prs_merged": 7
+    },
+    {
+      "repo": "firecrawl/firecrawl",
+      "language": "TypeScript",
+      "stars": 2973,
+      "contributors": 15,
+      "prs_merged": 23
+    },
+    {
+      "repo": "codecrafters-io/build-your-own-x",
+      "language": "Markdown",
+      "stars": 2689,
+      "contributors": 4,
+      "prs_merged": 1
+    }
+  ],
+  "top_by_contributors": [
+    {
+      "repo": "NixOS/nixpkgs",
+      "language": "Nix",
+      "contributors": 803,
+      "stars": 106,
+      "prs_merged": 1646
+    },
+    {
+      "repo": "llvm/llvm-project",
+      "language": "LLVM",
+      "contributors": 695,
+      "stars": 145,
+      "prs_merged": 836
+    },
+    {
+      "repo": "digitalinnovationone/dio-lab-open-source",
+      "language": "Jupyter Notebook",
+      "contributors": 411,
+      "stars": 71,
+      "prs_merged": 339
+    },
+    {
+      "repo": "odoo/odoo",
+      "language": "Python",
+      "contributors": 370,
+      "stars": 186,
+      "prs_merged": 0
+    },
+    {
+      "repo": "zephyrproject-rtos/zephyr",
+      "language": "C",
+      "contributors": 359,
+      "stars": 66,
+      "prs_merged": 186
+    },
+    {
+      "repo": "firstcontributions/first-contributions",
+      "language": null,
+      "contributors": 348,
+      "stars": 146,
+      "prs_merged": 311
+    },
+    {
+      "repo": "vllm-project/vllm",
+      "language": "Python",
+      "contributors": 307,
+      "stars": 715,
+      "prs_merged": 219
+    },
+    {
+      "repo": "pytorch/pytorch",
+      "language": "Python",
+      "contributors": 262,
+      "stars": 237,
+      "prs_merged": 1
+    },
+    {
+      "repo": "SoundnessLabs/testnet-vapps",
+      "language": "JavaScript",
+      "contributors": 256,
+      "stars": 36,
+      "prs_merged": 0
+    },
+    {
+      "repo": "elastic/kibana",
+      "language": "TypeScript",
+      "contributors": 249,
+      "stars": 16,
+      "prs_merged": 441
+    }
+  ],
+  "corr_star_growth_vs_momentum": 0.034,
+  "top_momentum": [
+    {
+      "repo": "MHSanaei/3x-ui",
+      "momentum": 3.74,
+      "contributors_prev": 0,
+      "contributors": 6,
+      "stars": 108
+    },
+    {
+      "repo": "openai/openai-agents-js",
+      "momentum": 3.42,
+      "contributors_prev": 4,
+      "contributors": 8,
+      "stars": 42
+    },
+    {
+      "repo": "plait-board/drawnix",
+      "momentum": 3.33,
+      "contributors_prev": 1,
+      "contributors": 6,
+      "stars": 2126
+    },
+    {
+      "repo": "twbs/bootstrap",
+      "momentum": 3.06,
+      "contributors_prev": 2,
+      "contributors": 7,
+      "stars": 261
+    },
+    {
+      "repo": "4ian/GDevelop",
+      "momentum": 3.0,
+      "contributors_prev": 1,
+      "contributors": 4,
+      "stars": 97
+    },
+    {
+      "repo": "microsoft/mcp",
+      "momentum": 2.96,
+      "contributors_prev": 5,
+      "contributors": 20,
+      "stars": 662
+    },
+    {
+      "repo": "dodopayments/billingsdk",
+      "momentum": 2.83,
+      "contributors_prev": 2,
+      "contributors": 16,
+      "stars": 23
+    },
+    {
+      "repo": "mailcow/mailcow-dockerized",
+      "momentum": 2.79,
+      "contributors_prev": 2,
+      "contributors": 6,
+      "stars": 20
+    },
+    {
+      "repo": "booklore-app/booklore",
+      "momentum": 2.69,
+      "contributors_prev": 1,
+      "contributors": 6,
+      "stars": 79
+    },
+    {
+      "repo": "l2xu/betterbahn",
+      "momentum": 2.69,
+      "contributors_prev": 5,
+      "contributors": 15,
+      "stars": 506
+    }
+  ],
+  "corr_star_growth_vs_momentum_starred": 0.085,
+  "scored_starred_repos": 3132,
+  "score_quantiles": {
+    "momentum_p10_p50_p90": [
+      -1.9459101490553135,
+      -0.6931471805599453,
+      0.5596157879354227
+    ],
+    "risk_p10_p50_p90": [
+      -0.2876820724517809,
+      0.4054651081081644,
+      1.0986122886681098
+    ]
+  },
+  "popular_but_risky": [
+    {
+      "repo": "PaddlePaddle/PaddleOCR",
+      "stars": 134,
+      "risk": 4.64,
+      "maintainers_prev": 12,
+      "maintainers": 4,
+      "hours_to_reply": 29.7,
+      "issues_opened": 12,
+      "issues_closed": 3
+    },
+    {
+      "repo": "vitejs/vite",
+      "stars": 72,
+      "risk": 4.64,
+      "maintainers_prev": 4,
+      "maintainers": 3,
+      "hours_to_reply": 124.6,
+      "issues_opened": 4,
+      "issues_closed": 2
+    },
+    {
+      "repo": "opendatalab/MinerU",
+      "stars": 240,
+      "risk": 4.41,
+      "maintainers_prev": 3,
+      "maintainers": 1,
+      "hours_to_reply": 49.0,
+      "issues_opened": 5,
+      "issues_closed": 5
+    },
+    {
+      "repo": "zai-org/GLM-4.5",
+      "stars": 59,
+      "risk": 3.96,
+      "maintainers_prev": 3,
+      "maintainers": 1,
+      "hours_to_reply": 54.4,
+      "issues_opened": 4,
+      "issues_closed": 1
+    },
+    {
+      "repo": "louis-e/arnis",
+      "stars": 78,
+      "risk": 3.92,
+      "maintainers_prev": 1,
+      "maintainers": 1,
+      "hours_to_reply": 59.0,
+      "issues_opened": 5,
+      "issues_closed": 2
+    },
+    {
+      "repo": "jesseduffield/lazygit",
+      "stars": 162,
+      "risk": 3.83,
+      "maintainers_prev": 3,
+      "maintainers": 3,
+      "hours_to_reply": 86.2,
+      "issues_opened": 4,
+      "issues_closed": 1
+    },
+    {
+      "repo": "TriliumNext/Trilium",
+      "stars": 166,
+      "risk": 3.66,
+      "maintainers_prev": 7,
+      "maintainers": 3,
+      "hours_to_reply": 16.5,
+      "issues_opened": 17,
+      "issues_closed": 2
+    },
+    {
+      "repo": "halo-dev/halo",
+      "stars": 61,
+      "risk": 3.66,
+      "maintainers_prev": 2,
+      "maintainers": 0,
+      "hours_to_reply": 18.0,
+      "issues_opened": 2,
+      "issues_closed": 0
+    },
+    {
+      "repo": "linkwarden/linkwarden",
+      "stars": 99,
+      "risk": 3.47,
+      "maintainers_prev": 1,
+      "maintainers": 2,
+      "hours_to_reply": 40.9,
+      "issues_opened": 4,
+      "issues_closed": 1
+    },
+    {
+      "repo": "ghostty-org/ghostty",
+      "stars": 149,
+      "risk": 3.33,
+      "maintainers_prev": 6,
+      "maintainers": 3,
+      "hours_to_reply": 11.0,
+      "issues_opened": 12,
+      "issues_closed": 4
+    }
+  ],
+  "popular_scored_repos": 802,
+  "timings": {
+    "flatten_per_day_seconds": {},
+    "total_seconds": 29.8
+  }
+}
