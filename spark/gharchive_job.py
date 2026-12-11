@@ -55,31 +55,48 @@ def _int(x):
         return None
 
 
+HEADERS = {"User-Agent": "open-source-pulse/1.0 (course project; python-urllib)", "Accept": "*/*"}
+
+
+def download(url, attempts=4):
+    """Return the file bytes, or raise the last error."""
+    last = None
+    for attempt in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(3 * (attempt + 1))
+    raise last
+
+
 def fetch_and_parse(hour_key, base_url, stats):
     """Download one hourly file (with retries) and yield flat rows. Runs on the executors."""
     day, h = hour_key
     url = f"{base_url}/{day}-{h}.json.gz"
-    data = None
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(url, timeout=120) as r:
-                data = r.read()
-            break
-        except Exception:  # noqa: BLE001
-            if attempt == 3:
-                stats["failed"].add(1)
-                return
-            time.sleep(3 * (attempt + 1))
+    try:
+        data = download(url)
+    except Exception:  # noqa: BLE001
+        stats["failed"].add(1)
+        return
     stats["files"].add(1)
     stats["bytes"].add(len(data))
+    yield from parse_bytes(data, stats)
+
+
+def parse_bytes(data, stats=None):
     with gzip.GzipFile(fileobj=io.BytesIO(data)) as gz:
         for line in io.TextIOWrapper(gz, encoding="utf-8"):
             try:
                 e = json.loads(line)
             except ValueError:
-                stats["bad_lines"].add(1)
+                if stats:
+                    stats["bad_lines"].add(1)
                 continue
-            stats["raw_rows"].add(1)
+            if stats:
+                stats["raw_rows"].add(1)
             actor, repo, pl = e.get("actor") or {}, e.get("repo") or {}, e.get("payload") or {}
             pr = pl.get("pull_request") or {}
             issue = pl.get("issue") or {}
@@ -125,6 +142,13 @@ def main():
     stats = {k: sc.accumulator(0) for k in ("files", "bytes", "raw_rows", "bad_lines", "failed")}
     base_url = a.base_url
 
+    # ---------------- 0. Probe: fail in seconds, not after an hour ----------------
+    probe_url = f"{base_url}/{hours[0][0]}-{hours[0][1]}.json.gz"
+    probe_rows = sum(1 for _ in parse_bytes(download(probe_url, attempts=2)))
+    print(f"PROBE {probe_url}: {probe_rows} rows")
+    if probe_rows == 0:
+        raise SystemExit(f"Probe file {probe_url} parsed to 0 rows; stopping before the full run.")
+
     # ---------------- 1-2. Ingest + store ----------------
     rdd = sc.parallelize(hours, numSlices=len(hours)).flatMap(lambda hk: fetch_and_parse(hk, base_url, stats))
     raw = spark.createDataFrame(rdd, SCHEMA)
@@ -139,6 +163,9 @@ def main():
     metrics["ingest_and_write_parquet_seconds"] = round(time.time() - t, 1)
     metrics.update({k: v.value for k, v in stats.items()})
     metrics["hour_files_expected"] = len(hours)
+    print("INGEST", {k: metrics[k] for k in ("files", "failed", "raw_rows", "bytes")})
+    if metrics["files"] < 0.95 * len(hours):
+        raise SystemExit(f"Only {metrics['files']} of {len(hours)} hour files downloaded; stopping.")
 
     # Re-read the stored Parquet: every later step scans columnar files, not JSON
     ev = spark.read.parquet(f"{a.out}/events")

@@ -1,0 +1,16 @@
+repo_name,language,stars,maintainers_prev,maintainers,reply_hours_prev,reply_hours,issues_opened,issues_closed,risk,main_reason
+siteboon/claudecodeui,JavaScript,175,3,1,0.2,156.2,7,1,6.2,losing maintainers
+camel-ai/camel,Python,70,14,11,0.3,144.3,8,3,5.33,losing maintainers
+yeongpin/cursor-free-vip,Python,289,5,0,3.3,43.0,8,0,5.01,losing maintainers
+MrKai77/Loop,Swift,57,1,0,0.1,45.3,1,0,4.93,losing maintainers
+datawhalechina/happy-llm,Jupyter Notebook,415,2,2,0.2,47.6,3,0,4.45,slower replies
+microsoft/onnxruntime,C++,58,29,18,0.2,152.4,12,346,4.37,losing maintainers
+mindsdb/mindsdb,Python,85,9,12,2.6,267.8,5,3,4.27,slower replies
+Canner/WrenAI,TypeScript,348,2,5,0.4,194.2,4,4,4.26,slower replies
+PowerShell/PowerShell,C#,59,4,6,0.5,149.3,6,9,4.11,slower replies
+alibaba/higress,Go,60,9,6,0.2,30.6,16,6,4.09,losing maintainers
+nelvko/clash-for-linux-install,Shell,115,3,3,0.2,74.6,8,10,4.04,slower replies
+jesseduffield/lazygit,Go,326,4,2,0.1,14.8,6,0,4.01,losing maintainers
+getAsterisk/opcode,TypeScript,881,4,3,12.5,297.1,9,2,3.9,losing maintainers
+stravu/crystal,TypeScript,87,1,3,3.0,308.5,15,10,3.86,slower replies
+directus/directus,TypeScript,76,10,10,0.3,32.4,23,6,3.84,slower replies

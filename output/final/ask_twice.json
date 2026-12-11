@@ -1,0 +1,38 @@
+{
+  "question": "Scored repos with momentum > 0, per language (top 10)",
+  "sql_duckdb": {
+    "Python": 318,
+    "TypeScript": 252,
+    "Go": 183,
+    "Rust": 114,
+    "C++": 104,
+    "JavaScript": 64,
+    "Java": 54,
+    "C": 46,
+    "Kotlin": 36,
+    "C#": 26
+  },
+  "mql_mongodb": {
+    "Python": 318,
+    "TypeScript": 252,
+    "Go": 183,
+    "Rust": 114,
+    "C++": 104,
+    "JavaScript": 64,
+    "Java": 54,
+    "C": 46,
+    "Kotlin": 36,
+    "C#": 26
+  },
+  "match": true,
+  "search_example": {
+    "query": "vector database",
+    "hits": [
+      "milvus-io/milvus",
+      "weaviate/weaviate",
+      "qdrant/qdrant",
+      "HelixDB/helix-db",
+      "redis/redis"
+    ]
+  }
+}

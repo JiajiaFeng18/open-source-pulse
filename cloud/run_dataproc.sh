@@ -17,6 +17,13 @@ gcloud config set project "$PROJECT"
 gcloud services enable dataproc.googleapis.com compute.googleapis.com storage.googleapis.com
 gcloud storage buckets describe "gs://$BUCKET" >/dev/null 2>&1 || gcloud storage buckets create "gs://$BUCKET" --location="$REGION"
 
+# Dataproc workers have no public IP, so they need Cloud NAT to download from data.gharchive.org
+gcloud compute routers describe gap-nat-router --region "$REGION" >/dev/null 2>&1 || \
+  gcloud compute routers create gap-nat-router --network default --region "$REGION"
+gcloud compute routers nats describe gap-nat --router gap-nat-router --region "$REGION" >/dev/null 2>&1 || \
+  gcloud compute routers nats create gap-nat --router gap-nat-router --region "$REGION" \
+    --auto-allocate-nat-external-ips --nat-all-subnet-ip-ranges
+
 if ! gcloud dataproc clusters describe "$CLUSTER" --region "$REGION" >/dev/null 2>&1; then
   gcloud dataproc clusters create "$CLUSTER" --region "$REGION" \
     --image-version 2.2-debian12 \

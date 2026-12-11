@@ -166,6 +166,19 @@ def main():
         SELECT corr(star_growth, momentum_score) FROM mart_repo_scores
         WHERE is_scored AND stars + stars_prev >= 20 AND window_start = (SELECT max(window_start) FROM mart_repo_scores)""") or 0, 3)
 
+    # ---------------- EDA summary numbers ----------------
+    s["non_human_event_share"] = round(q1(con, "SELECT sum(non_human_events) / sum(events) FROM events_by_day_type"), 4)
+    s["events_per_day_min_max_mean"] = [int(x) for x in q(con, """
+        SELECT min(n), max(n), avg(n) FROM (SELECT dt, sum(events) n FROM events_by_day_type GROUP BY 1)""")[0]]
+    s["event_type_mix"] = [{"type": t, "events": int(n), "pct": float(p)} for t, n, p in q(con, """
+        SELECT event_type, sum(events), round(100.0 * sum(events) / sum(sum(events)) OVER (), 2)
+        FROM events_by_day_type GROUP BY 1 ORDER BY 2 DESC""")]
+    s["repo_window_rows"] = q1(con, "SELECT count(*) FROM repo_window")
+    s["dim_repo_rows"] = q1(con, "SELECT count(*) FROM dim_repo")
+    s["dim_actor_rows"] = q1(con, "SELECT count(*) FROM dim_actor")
+    s["fact_issues_rows"] = q1(con, "SELECT count(*) FROM fact_issues_slim")
+    s["mart_scores_rows"] = q1(con, "SELECT count(*) FROM mart_repo_scores")
+
     # ---------------- charts ----------------
     plt.rcParams.update({"font.size": 11, "axes.edgecolor": GRID, "axes.labelcolor": MUTED,
                          "xtick.color": MUTED, "ytick.color": MUTED, "axes.titlecolor": INK})
@@ -182,6 +195,15 @@ def main():
     ax.set_title("Events per day", loc="left", fontweight="bold"); ax.set_ylabel("Millions"); ax.set_ylim(bottom=0)
     ax.legend(frameon=False, loc="lower left"); ax.grid(axis="y", color=GRID); style(ax)
     fig.autofmt_xdate(); fig.tight_layout(); fig.savefig(f"{OUT}/eda_events_per_day.png", dpi=160); plt.close(fig)
+
+    top = s["event_type_mix"][:8][::-1]
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    ax.barh([t["type"].replace("Event", "") for t in top], [t["events"] / 1e6 for t in top], color=BLUE, height=0.6)
+    for i, t in enumerate(top):
+        ax.text(t["events"] / 1e6, i, f"  {t['pct']}%", va="center", color=INK, fontsize=10)
+    ax.set_title("Event types (top 8)", loc="left", fontweight="bold"); ax.set_xlabel("Events (millions)")
+    ax.grid(axis="x", color=GRID); style(ax)
+    fig.tight_layout(); fig.savefig(f"{OUT}/eda_event_types.png", dpi=160); plt.close(fig)
 
     pts = q(con, """SELECT rw.stars, rw.contributors FROM repo_window rw JOIN dim_repo r USING (repo_id)
                     WHERE rw.window_start = (SELECT max(window_start) FROM full_windows)

@@ -1,0 +1,16 @@
+repo_name,language,contributors_prev,contributors,prs_merged_prev,prs_merged,stars,star_growth,momentum
+sst/opentui,TypeScript,2,11,0,20,146,-0.54,4.43
+antiwork/gumboard,TypeScript,7,39,3,31,13,0.0,3.69
+psygreg/linuxtoys,Shell,2,6,0,11,92,1.82,3.33
+grafbase/nexus,Rust,2,4,0,15,61,2.18,3.28
+lemonade-sdk/lemonade,Python,2,11,2,18,150,1.58,3.23
+Lamina-dev/Lamina,C++,2,9,1,14,54,3.31,3.22
+usemarble/marble,TypeScript,2,7,0,7,29,2.71,3.06
+ag2ai/ag2,Python,4,12,1,14,56,0.26,2.97
+traceroot-ai/traceroot,TypeScript,2,6,0,7,19,-0.96,2.93
+mozilla-ai/any-llm,Python,2,8,3,22,33,-1.45,2.85
+cp-algorithms/cp-algorithms,C++,3,9,0,5,44,0.41,2.71
+athasdev/athas,TypeScript,6,10,1,17,70,0.46,2.65
+EvoAgentX/EvoAgentX,Python,5,11,0,6,37,1.07,2.64
+jestjs/jest,TypeScript,5,5,0,11,27,0.07,2.48
+music-assistant/server,Python,5,11,1,11,8,-0.58,2.48

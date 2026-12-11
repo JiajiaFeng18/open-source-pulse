@@ -45,9 +45,11 @@ def get(url, token=None, accept="application/vnd.github+json"):
         except urllib.error.HTTPError as e:
             if e.code in (404, 451):
                 return e.code, b""
+            if e.code == 403 and e.headers.get("X-RateLimit-Remaining") not in ("0", None):
+                return 451, b""  # forbidden but not rate limited (e.g. repo blocked): treat as unavailable
             if e.code in (403, 429):  # rate limited: wait for the reset time
                 reset = int(e.headers.get("X-RateLimit-Reset", time.time() + 60))
-                time.sleep(max(5, min(reset - time.time() + 2, 900)))
+                time.sleep(max(5, min(reset - time.time() + 2, 120)))
                 continue
             time.sleep(2 * (attempt + 1))
         except Exception:  # noqa: BLE001
