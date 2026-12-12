@@ -217,14 +217,14 @@
         "momentum": 2.64
       },
       {
-        "repo_name": "jestjs/jest",
-        "language": "TypeScript",
-        "contributors_prev": 5,
+        "repo_name": "Physical-Intelligence/openpi",
+        "language": "Python",
+        "contributors_prev": 1,
         "contributors": 5,
         "prs_merged_prev": 0,
-        "prs_merged": 11,
-        "stars": 27,
-        "star_growth": 0.07,
+        "prs_merged": 3,
+        "stars": 68,
+        "star_growth": 0.01,
         "momentum": 2.48
       },
       {
@@ -635,25 +635,25 @@
     "q6_risk_validation": [
       {
         "quintile": 1,
-        "pct_abandoned_by_risk": 6.6,
-        "pct_abandoned_by_star_growth": 24.3,
+        "pct_abandoned_by_risk": 6.0,
+        "pct_abandoned_by_star_growth": 24.1,
         "repos": 800
       },
       {
         "quintile": 2,
-        "pct_abandoned_by_risk": 8.8,
-        "pct_abandoned_by_star_growth": 8.9,
+        "pct_abandoned_by_risk": 7.5,
+        "pct_abandoned_by_star_growth": 9.0,
         "repos": 800
       },
       {
         "quintile": 3,
-        "pct_abandoned_by_risk": 10.1,
+        "pct_abandoned_by_risk": 11.0,
         "pct_abandoned_by_star_growth": 7.8,
         "repos": 800
       },
       {
         "quintile": 4,
-        "pct_abandoned_by_risk": 16.8,
+        "pct_abandoned_by_risk": 17.8,
         "pct_abandoned_by_star_growth": 5.9,
         "repos": 800
       },

@@ -9,8 +9,8 @@ WITH base AS (
     WHERE s.window_start = (SELECT max(window_start) FROM mart_repo_scores) AND s.is_scored
 ),
 q AS (
-    SELECT *, ntile(5) OVER (ORDER BY risk_score) AS risk_quintile,
-              ntile(5) OVER (ORDER BY star_growth) AS star_growth_quintile
+    SELECT *, ntile(5) OVER (ORDER BY risk_score, repo_id) AS risk_quintile,
+              ntile(5) OVER (ORDER BY star_growth, repo_id) AS star_growth_quintile
     FROM base
 )
 SELECT k AS quintile,
